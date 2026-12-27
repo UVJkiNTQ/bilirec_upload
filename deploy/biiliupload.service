@@ -1,0 +1,16 @@
+[Unit]
+Description=bilirec_upload recorder dashboard
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/bilirec_upload
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=%h/bilirec_upload/.venv/bin/bilirec-upload --root %h/recordings --biliup %h/.local/bin/biliup
+Restart=on-failure
+RestartSec=15
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

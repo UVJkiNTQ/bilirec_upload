@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>biliup 账号 · BiliRec Upload</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/accounts.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="11" fill="#215be4" />
+          <path
+            d="M10 12v13m6-17v20m6-17v14m6-10v6"
+            stroke="white"
+            stroke-linecap="round"
+            stroke-width="3"
+          /></svg
+        >BiliRec Upload</strong
+      >
+      <a class="manage" href="/">← 投稿设置</a>
+    </header>
+    <main id="accounts">
+      <div class="row">
+        <h1>biliup 账号</h1>
+        <button class="primary" id="add">＋ 扫码添加账号</button>
+      </div>
+      <p>
+        每 30 分钟检测一次登录和创作中心访问状态，投稿前再次核验
+        UID。添加账号后，请在主播设置中选择投稿账号。
+      </p>
+      <section id="rows" aria-live="polite"></section>
+      <dialog id="scan">
+        <div class="row">
+          <h2>扫码接入 biliup</h2>
+          <button class="icon" id="close" aria-label="取消">×</button>
+        </div>
+        <div id="qr"><img alt="哔哩哔哩登录二维码" hidden /></div>
+        <p id="message" role="status"></p>
+        <small>请勿分享二维码。相同 UID 会更新本服务的登录，不改变主播绑定。</small>
+        <button id="again" hidden>重新生成</button>
+      </dialog>
+    </main>
+  </body>
+</html>

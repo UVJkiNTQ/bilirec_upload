@@ -1,0 +1,8 @@
+# 复制到 ~/.config/biiliupload/web.toml。仅供同机访问的默认设置。
+host = "127.0.0.1"
+port = 2366
+
+# 取消以下两行注释以启用 HTTP Basic 验证。
+# 密码文件路径相对于本配置文件。使用 chmod 600 限制读取权限。
+# username = "admin"
+# password_file = "web.password"

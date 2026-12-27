@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BiliRec Upload · 录播投稿台</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/ui.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="11" fill="#215be4" />
+          <path
+            d="M10 12v13m6-17v20m6-17v14m6-10v6"
+            stroke="white"
+            stroke-linecap="round"
+            stroke-width="3"
+          /></svg
+        >BiliRec Upload</strong
+      >
+      <a class="manage" href="/accounts">biliup 账号</a><span id="connection"></span
+      ><button id="hookInfo">Webhook v3</button><span id="mode">连接中</span>
+    </header>
+    <div class="shell">
+      <aside>
+        <div class="row">
+          <h2>主播列表 <small id="count"></small></h2>
+          <button class="icon" id="refresh" title="刷新房间">↻</button>
+        </div>
+        <input
+          type="search"
+          id="search"
+          placeholder="搜索主播 / 房间号"
+          aria-label="搜索主播或房间号"
+        />
+        <div class="filters">
+          <button id="all" class="active">全部</button><button id="enabled">已启用</button>
+        </div>
+        <nav></nav>
+      </aside>
+      <main>
+        <p id="notice" hidden></p>
+        <section id="workspace" hidden>
+          <div class="row identity">
+            <img id="avatar" alt="" />
+            <div>
+              <h1 id="name"></h1>
+              <div id="meta"></div>
+            </div>
+            <div class="spacer"></div>
+            <button id="trial">历史试算</button
+            ><button class="primary" type="submit" form="settings" id="save">保存设置</button>
+          </div>
+          <div class="tabs">
+            <button class="active" id="configure">投稿设置</button
+            ><button id="queue">任务记录</button>
+          </div>
+          <div id="config">
+            <form id="settings">
+              <article>
+                <div class="row">
+                  <div>
+                    <h2 id="action">监控新录像</h2>
+                    <small id="hint">仅处理启用后新录制的场次，保留源文件</small>
+                  </div>
+                  <label class="switch"
+                    ><input id="on" type="checkbox" name="enabled" aria-label="启用" /><i></i
+                  ></label>
+                </div>
+                <div class="row uploadRow">
+                  <div>
+                    <h2>上传到 B 站</h2>
+                    <small id="route"></small>
+                  </div>
+                  <label class="switch"
+                    ><input type="checkbox" name="upload" aria-label="上传到 B 站" /><i></i
+                  ></label>
+                </div>
+                <div class="row">
+                  <b>投稿账号</b><a class="link" href="/accounts">管理 biliup 账号 ↗</a>
+                </div>
+                <select name="account" aria-label="投稿账号"></select>
+              </article>
+              <article>
+                <h2>稿件信息</h2>
+                <div class="pair">
+                  <label>主播简称<input name="alias" placeholder="默认使用主播名" /></label
+                  ><label
+                    >下播等待（分钟）<input name="wait" type="number" min="1" max="1440" required
+                  /></label>
+                </div>
+                <label>标题模板<input name="title" required /></label>
+                <div class="tokens" id="tokens"></div>
+                <label>简介模板<textarea rows="3" name="desc"></textarea></label>
+                <label
+                  >标签 <small>逗号分隔，最多 10 个</small
+                  ><textarea rows="2" name="tags" required></textarea>
+                </label>
+              </article>
+              <article>
+                <h2>投稿位置</h2>
+                <div class="pair">
+                  <label>分区 ID<input name="tid" type="number" min="1" required /></label>
+                  <label
+                    >稿件类型<select name="copyright">
+                      <option value="2">转载 · 2</option>
+                      <option value="1">自制 · 1</option>
+                      <option value="3">沿用录播稿件类型 · 3</option>
+                    </select></label
+                  >
+                </div>
+                <label id="source">转载来源<input name="source" /></label>
+                <div class="row">
+                  <b>合集 / 小节</b
+                  ><button type="button" class="link" id="load">读取 B 站合集</button>
+                </div>
+                <select id="seasons" aria-label="合集和小节"></select>
+                <div class="pair">
+                  <label>合集 ID<input name="season" type="number" min="0" /></label
+                  ><label>小节 ID<input name="section" type="number" min="0" /></label>
+                </div>
+                <small>两项都填 0 时不加入合集</small>
+              </article>
+              <article>
+                <label class="check"
+                  ><input type="checkbox" name="cover" />录制时保存直播间封面</label
+                >
+              </article>
+            </form>
+            <div class="right">
+              <article id="card">
+                <div class="row">
+                  <h2>实时预览</h2>
+                  <small>当前房间信息</small>
+                </div>
+                <div class="poster">
+                  <span id="placeholder">平台默认封面</span><img id="thumb" alt="" />
+                </div>
+                <h3 id="previewTitle"></h3>
+                <small id="length"></small>
+                <p id="description"></p>
+                <div class="tags" id="tags"></div>
+                <div class="summary" id="destination"></div>
+              </article>
+              <p id="safety"></p>
+            </div>
+          </div>
+          <section id="jobs" hidden></section>
+        </section>
+      </main>
+    </div>
+    <dialog>
+      <div class="row">
+        <h2>历史试算</h2>
+        <button class="icon" id="close" aria-label="关闭">×</button>
+      </div>
+      <p>按当前表单试算最近 3 场已结束的录像，不入队、不上传。直播间现有封面不会用于旧录像。</p>
+      <div id="results"></div>
+    </dialog>
+    <dialog id="hookDialog">
+      <div class="row">
+        <h2>Webhook v3</h2>
+        <button class="icon" id="hookClose" aria-label="关闭">×</button>
+      </div>
+      <p>
+        将此地址添加到同机 Brec 的 Webhook
+        端点，填写独立的随机密钥，保存后发送测试事件。地址包含私有令牌，请勿分享。
+      </p>
+      <article>
+        <div class="row"><b>接收地址</b><button class="link" id="copyHook">复制地址</button></div>
+        <input type="password" readonly id="hookUrl" aria-label="回调地址" />
+        <p id="hookStatus"></p>
+      </article>
+      <p>事件会触发房间与录像检查，仍按设定时间等待下播。每 30 秒轮询一次，可独立运行。</p>
+      <div class="row">
+        <small id="hookCount"></small><button id="hookRefresh">刷新状态</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
