@@ -1,6 +1,9 @@
-# bilirec_upload
+# bilirec_upload · Alpha
 
 把 [录播姬 Brec](https://github.com/BililiveRecorder/BililiveRecorder) 保存的直播分段按场次整理，通过 [biliup](https://github.com/biliup/biliup) 投稿到 B 站，并核对合集归属。支持多主播、多投稿账号和 Web 管理。
+
+> **Alpha · 0.1.0a1**
+> 项目处于早期测试阶段，配置格式和接口可能变化。升级前请备份状态目录，首次启用真实投稿时请核对账号、合集和投稿结果。
 
 **默认只生成预览。** 可以先用历史录像检查标题、时长、分段和目标合集。历史试算不会入队或上传，程序保留原始录像。
 
